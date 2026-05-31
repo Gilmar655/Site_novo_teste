@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Site institucional one page de empresa fictícia com W3.CSS, responsivo e pronto para GitHub Pages." />
+  <meta name="theme-color" content="#0F4C81" />
+  <title>NovaLink Soluções Digitais | Inovação com clareza</title>
+
+  <!-- Framework obrigatório -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css" />
+
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-strong: #093252;
+      --secondary: #1f7a8c;
+      --accent: #e9f3fb;
+      --text: #1f2937;
+      --muted: #556070;
+      --surface: #ffffff;
+      --border: #d8e1eb;
+      --shadow: 0 14px 40px rgba(15, 76, 129, 0.08);
+      --radius: 18px;
+      --sidebar-width: 290px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f7fbff 0%, #eef4f9 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--primary-strong);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 16px;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .topbar {
+      display: none;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(8px);
+      padding: 24px 20px;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .brand-block {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-block img {
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    .brand-block p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .header-clock {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--primary-strong);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 20px;
+    }
+
+    .sidebar-links a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      color: var(--text);
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .sidebar-links a:hover,
+    .sidebar-links a:focus-visible {
+      background: var(--accent);
+      color: var(--primary-strong);
+      transform: translateX(4px);
+    }
+
+    .nav-icon {
+      width: 24px;
+      text-align: center;
+      font-size: 1.05rem;
+    }
+
+    .content {
+      margin-left: var(--sidebar-width);
+      padding: 40px 34px 24px;
+    }
+
+    .hero-section,
+    .grid-two,
+    .feature-grid,
+    .gallery-grid,
+    .partners-grid,
+    .contact-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero-section {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.12;
+      margin: 10px 0 18px;
+    }
+
+    .hero-copy p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--primary-strong);
+      border: 1px solid #d4e5f5;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 14px 22px !important;
+      font-weight: 700 !important;
+      border: 1px solid transparent !important;
+    }
+
+    .btn-primary {
+      background: var(--primary) !important;
+      color: #fff !important;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--primary-strong) !important;
+      color: #fff !important;
+    }
+
+    .btn-secondary {
+      background: transparent !important;
+      color: var(--primary) !important;
+      border-color: var(--primary) !important;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: var(--accent) !important;
+      color: var(--primary-strong) !important;
+    }
+
+    .hero-visual,
+    .info-card,
+    .feature-card,
+    .gallery-item,
+    .partner-card,
+    .faq-item,
+    .contact-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 225, 235, 0.8);
+    }
+
+    .hero-visual {
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+    }
+
+    .section-block {
+      margin-top: 40px;
+      padding: 36px 0;
+    }
+
+    .alt-bg {
+      background: rgba(255, 255, 255, 0.62);
+      border-radius: 26px;
+      padding: 36px 28px;
+    }
+
+    .section-heading {
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 10px 0 12px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    .grid-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .info-card,
+    .contact-card,
+    .partner-card,
+    .feature-card,
+    .gallery-item,
+    .faq-item {
+      padding: 22px;
+    }
+
+    .info-card h3,
+    .feature-card h3,
+    .partner-card h3,
+    .contact-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 28px;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .gallery-item figcaption {
+      padding: 16px 18px 20px;
+      color: var(--muted);
+    }
+
+    .partners-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .partner-card {
+      text-align: center;
+    }
+
+    .partner-card img {
+      width: auto;
+      max-width: 100%;
+      max-height: 72px;
+      object-fit: contain;
+      margin: 0 auto 16px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      float: right;
+      color: var(--primary);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .faq-item[open] summary::after {
+      content: "–";
+    }
+
+    .faq-item p {
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .site-footer {
+      margin-left: var(--sidebar-width);
+      padding: 22px 34px 34px;
+      color: var(--muted);
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    code {
+      background: #eef3f8;
+      color: var(--primary-strong);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .image-fallback {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        linear-gradient(135deg, #eef5fb 0%, #dfeaf5 100%);
+      color: var(--primary-strong);
+      font-weight: 700;
+      border: 2px dashed #b7cadf;
+    }
+
+    .hero-visual .image-fallback {
+      min-height: 360px;
+      border: none;
+      border-radius: 0;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-section,
+      .feature-grid,
+      .gallery-grid,
+      .partners-grid,
+      .grid-two,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-section {
+        align-items: stretch;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.97);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+
+      .topbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .topbar-brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .topbar-brand div {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .topbar-brand strong,
+      .topbar-brand span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-brand span {
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .menu-toggle {
+        background: var(--accent);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.1rem;
+        color: var(--primary-strong);
+        cursor: pointer;
+      }
+
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 0;
+        border-right: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .brand-block {
+        display: none;
+      }
+
+      .sidebar-links {
+        display: none;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px 16px;
+      }
+
+      .sidebar-links.is-open {
+        display: flex;
+      }
+
+      .content,
+      .site-footer {
+        margin-left: 0;
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .content {
+        padding-top: 24px;
+      }
+
+      .hero-section,
+      .feature-grid,
+      .gallery-grid,
+      .partners-grid,
+      .grid-two,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-section {
+        min-height: auto;
+      }
+
+      .hero-copy h2 {
+        font-size: 2.2rem;
+      }
+
+      .alt-bg {
+        padding: 26px 18px;
+        border-radius: 20px;
+      }
+
+      .header-clock {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Topbar mobile -->
+  <header class="topbar w3-card" aria-label="Navegação superior para celular">
+    <button class="menu-toggle" aria-label="Abrir navegação" aria-controls="mobile-menu" aria-expanded="false" onclick="toggleMenu(this)">
+      ☰
+    </button>
+
+    <div class="topbar-brand">
+      <img src="imagens/logo.png" alt="Logotipo da NovaLink Soluções Digitais" width="44" height="44" onerror="substituirImagem(this, 'Logotipo da empresa')" />
+      <div>
+        <strong>NovaLink Soluções Digitais</strong>
+        <span>Inovação com clareza</span>
+      </div>
+    </div>
+
+    <div class="header-clock" id="clock-mobile" aria-live="polite">Carregando...</div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar w3-card" aria-label="Menu principal">
+    <div class="brand-block">
+      <img src="imagens/logo.png" alt="Logotipo da NovaLink Soluções Digitais" width="86" height="86" onerror="substituirImagem(this, 'Logotipo da empresa')" />
+      <h1>NovaLink Soluções Digitais</h1>
+      <p>Inovação com clareza</p>
+      <div class="header-clock" id="clock-desktop" aria-live="polite">Carregando data e hora...</div>
+    </div>
+
+    <div class="sidebar-links" id="mobile-menu">
+      <a href="#home"><span class="nav-icon">🏠</span> Home</a>
+      <a href="#sobre"><span class="nav-icon">🏢</span> Sobre</a>
+      <a href="#destaques"><span class="nav-icon">⭐</span> Destaques</a>
+      <a href="#parceiros"><span class="nav-icon">🤝</span> Parceiros</a>
+      <a href="#faq"><span class="nav-icon">❓</span> FAQ</a>
+      <a href="#contato"><span class="nav-icon">✉️</span> Contato</a>
+    </div>
+  </nav>
+
+  <main id="conteudo" class="content">
+    <!-- HOME -->
+    <section id="home" class="hero-section">
+      <div class="hero-copy">
+        <span class="section-kicker">Empresa fictícia para atividade acadêmica</span>
+        <h2>Presença digital com padrão institucional, moderno e responsivo.</h2>
+        <p>
+          A <strong>NovaLink Soluções Digitais</strong> é uma empresa fictícia criada para demonstrar uma página web
+          organizada, elegante e funcional. A proposta deste site é transmitir confiança, clareza de informações
+          e boa experiência de navegação em computador e celular.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#sobre" class="w3-button w3-round-large btn-primary">Conhecer a empresa</a>
+          <a href="#contato" class="w3-button w3-round-large btn-secondary">Fale conosco</a>
+        </div>
+      </div>
+
+      <div class="hero-visual w3-card">
+        <img
+          src="imagens/capa.jpg"
+          alt="Equipe da NovaLink em ambiente corporativo moderno"
+          width="900"
+          height="600"
+          onerror="substituirImagem(this, 'Imagem principal da empresa: substitua por sua foto de capa em imagens/capa.jpg')"
+        />
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section-block">
+      <div class="section-heading">
+        <span class="section-kicker">Sobre a empresa</span>
+        <h2>História, missão, visão e valores</h2>
+        <p>
+          Conteúdo institucional reescrito com linguagem objetiva, escaneável e adequada a um site moderno.
+        </p>
+      </div>
+
+      <div class="grid-two">
+        <article class="info-card w3-card">
+          <h3>Nossa história</h3>
+          <p>
+            A NovaLink Soluções Digitais foi idealizada como uma empresa fictícia do segmento de tecnologia e
+            comunicação digital. Seu objetivo é representar uma marca moderna, organizada e preparada para atender
+            empresas que desejam melhorar sua presença online com clareza e profissionalismo.
+          </p>
+        </article>
+
+        <article class="info-card w3-card">
+          <h3>Missão</h3>
+          <p>
+            Desenvolver soluções digitais com foco em comunicação clara, visual profissional, acessibilidade
+            e boa experiência do usuário.
+          </p>
+        </article>
+
+        <article class="info-card w3-card">
+          <h3>Visão</h3>
+          <p>
+            Ser reconhecida como referência em organização da informação, identidade institucional e presença digital
+            de qualidade.
+          </p>
+        </article>
+
+        <article class="info-card w3-card">
+          <h3>Valores</h3>
+          <ul>
+            <li>Compromisso com qualidade</li>
+            <li>Clareza na comunicação</li>
+            <li>Inovação com responsabilidade</li>
+            <li>Acessibilidade e usabilidade</li>
+            <li>Ética e confiança</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- DESTAQUES -->
+    <section id="destaques" class="section-block alt-bg">
+      <div class="section-heading">
+        <span class="section-kicker">Informações principais</span>
+        <h2>Destaques da empresa</h2>
+        <p>
+          Seção criada para apresentar os principais diferenciais da empresa de forma clara e visualmente equilibrada.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card w3-card">
+          <div class="feature-icon">💻</div>
+          <h3>Sites institucionais</h3>
+          <p>
+            Estruturas organizadas, responsivas e preparadas para publicação estática na web.
+          </p>
+        </article>
+
+        <article class="feature-card w3-card">
+          <div class="feature-icon">♿</div>
+          <h3>Acessibilidade digital</h3>
+          <p>
+            Uso de HTML semântico, contraste adequado, navegação clara e textos alternativos nas imagens.
+          </p>
+        </article>
+
+        <article class="feature-card w3-card">
+          <div class="feature-icon">📈</div>
+          <h3>Clareza institucional</h3>
+          <p>
+            Organização da informação com foco em leitura fácil, hierarquia visual e aparência confiável.
+          </p>
+        </article>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item w3-card">
+          <img
+            src="imagens/empresa.jpg"
+            alt="Ambiente corporativo representando a estrutura da empresa"
+            width="800"
+            height="520"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Imagem institucional da empresa: salve como imagens/empresa.jpg')"
+          />
+          <figcaption>Estrutura institucional com foco em organização, clareza visual e credibilidade.</figcaption>
+        </figure>
+
+        <figure class="gallery-item w3-card">
+          <img
+            src="imagens/servicos.jpg"
+            alt="Imagem representando os serviços digitais da empresa"
+            width="800"
+            height="520"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Imagem dos serviços: salve como imagens/servicos.jpg')"
+          />
+          <figcaption>Apresentação dos serviços digitais com layout limpo e leitura objetiva.</figcaption>
+        </figure>
+
+        <figure class="gallery-item w3-card">
+          <img
+            src="imagens/equipe.jpg"
+            alt="Equipe colaborando em projeto de tecnologia"
+            width="800"
+            height="520"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Imagem da equipe: salve como imagens/equipe.jpg')"
+          />
+          <figcaption>Integração entre estratégia, comunicação visual e desenvolvimento web.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PARCEIROS -->
+    <section id="parceiros" class="section-block">
+      <div class="section-heading">
+        <span class="section-kicker">Parcerias</span>
+        <h2>Empresas parceiras</h2>
+        <p>
+          Logotipos organizados com legendas curtas para contextualizar cada parceria de forma profissional.
+        </p>
+      </div>
+
+      <div class="partners-grid">
+        <article class="partner-card w3-card">
+          <img
+            src="imagens/parceiro-1.png"
+            alt="Logotipo da empresa parceira Alfa Cloud"
+            width="240"
+            height="120"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Logotipo parceiro 1: salve como imagens/parceiro-1.png')"
+          />
+          <h3>Alfa Cloud</h3>
+          <p>Infraestrutura, hospedagem e desempenho para projetos web.</p>
+        </article>
+
+        <article class="partner-card w3-card">
+          <img
+            src="imagens/parceiro-2.png"
+            alt="Logotipo da empresa parceira Beta Mídia"
+            width="240"
+            height="120"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Logotipo parceiro 2: salve como imagens/parceiro-2.png')"
+          />
+          <h3>Beta Mídia</h3>
+          <p>Comunicação visual, identidade digital e posicionamento institucional.</p>
+        </article>
+
+        <article class="partner-card w3-card">
+          <img
+            src="imagens/parceiro-3.png"
+            alt="Logotipo da empresa parceira Gama Tech"
+            width="240"
+            height="120"
+            loading="lazy"
+            onerror="substituirImagem(this, 'Logotipo parceiro 3: salve como imagens/parceiro-3.png')"
+          />
+          <h3>Gama Tech</h3>
+          <p>Automação, suporte técnico e soluções voltadas à eficiência operacional.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-block alt-bg">
+      <div class="section-heading">
+        <span class="section-kicker">Perguntas frequentes</span>
+        <h2>Dúvidas comuns de clientes</h2>
+        <p>
+          FAQ estruturado para facilitar escaneabilidade, navegação e compreensão rápida das informações.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item w3-card">
+          <summary>A empresa atende somente projetos grandes?</summary>
+          <p>
+            Não. A NovaLink pode representar desde pequenos sites institucionais até páginas mais completas,
+            sempre adaptando o conteúdo ao objetivo do projeto.
+          </p>
+        </details>
+
+        <details class="faq-item w3-card">
+          <summary>O site funciona em computador e celular?</summary>
+          <p>
+            Sim. O layout foi planejado para ser responsivo, com boa leitura, espaçamento adequado e navegação intuitiva
+            em diferentes tamanhos de tela.
+          </p>
+        </details>
+
+        <details class="faq-item w3-card">
+          <summary>As imagens precisam ficar em uma pasta separada?</summary>
+          <p>
+            Sim. Para manter a organização e garantir compatibilidade com GitHub Pages, recomenda-se utilizar a pasta
+            <code>imagens</code> no mesmo nível do arquivo <code>index.html</code>.
+          </p>
+        </details>
+
+        <details class="faq-item w3-card">
+          <summary>Posso publicar este projeto diretamente no GitHub Pages?</summary>
+          <p>
+            Sim. Basta manter o arquivo principal com o nome <code>index.html</code> e garantir que os caminhos das imagens
+            estejam corretos e relativos.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section-block">
+      <div class="section-heading">
+        <span class="section-kicker">Contato</span>
+        <h2>Informações comerciais e redes sociais</h2>
+        <p>
+          Rodapé funcional com os principais dados de contato e links externos de exemplo.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card w3-card">
+          <h3>Fale com a NovaLink</h3>
+          <p><strong>E-mail:</strong> <a href="mailto:contato@novalink.com.br">contato@novalink.com.br</a></p>
+          <p><strong>Telefone:</strong> <a href="tel:+5511999999999">(11) 99999-9999</a></p>
+          <p><strong>Local:</strong> Mogi das Cruzes - SP</p>
+        </article>
+
+        <article class="contact-card w3-card">
+          <h3>Redes sociais</h3>
+          <div class="social-links">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram da empresa">
+              📷 Instagram
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da empresa">
+              💼 LinkedIn
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook da empresa">
+              👍 Facebook
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 NovaLink Soluções Digitais. Projeto acadêmico desenvolvido com HTML, CSS, JavaScript e W3.CSS.</p>
+  </footer>
+
+  <script>
+    function formatarDataHora() {
+      const agora = new Date();
+
+      const formatador = new Intl.DateTimeFormat("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      const texto = formatador.format(agora).replace(",", " •");
+      const relogios = document.querySelectorAll("#clock-desktop, #clock-mobile");
+
+      relogios.forEach((item) => {
+        if (item) {
+          item.textContent = texto.charAt(0).toUpperCase() + texto.slice(1);
+        }
+      });
+    }
+
+    function toggleMenu(botao) {
+      const menu = document.getElementById("mobile-menu");
+      const aberto = menu.classList.toggle("is-open");
+      botao.setAttribute("aria-expanded", String(aberto));
+    }
+
+    function substituirImagem(img, mensagem) {
+      const fallback = document.createElement("div");
+      fallback.className = "image-fallback";
+      fallback.textContent = mensagem;
+      img.parentNode.replaceChild(fallback, img);
+    }
+
+    document.querySelectorAll("#mobile-menu a").forEach((link) => {
+      link.addEventListener("click", () => {
+        const menu = document.getElementById("mobile-menu");
+
+        if (window.innerWidth <= 860) {
+          menu.classList.remove("is-open");
+          const botao = document.querySelector(".menu-toggle");
+          if (botao) {
+            botao.setAttribute("aria-expanded", "false");
+          }
+        }
+      });
+    });
+
+    formatarDataHora();
+    setInterval(formatarDataHora, 1000);
+  </script>
+</body>
+</html>
